@@ -1,0 +1,28 @@
+# Build artifacts
+bin/
+obj/
+out/
+dist/
+publish/
+artifacts/
+
+# IDE & user-specific files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Test & runtime logs / local screenshots
+TestResults/
+spike_logs/
+*.log
+*.tmp
+temp/
+
+# OS metadata
+Thumbs.db
+Desktop.ini
+.DS_Store

@@ -1,0 +1,233 @@
+<Application x:Class="MyLens.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ShutdownMode="OnExplicitShutdown">
+    <Application.Resources>
+        <ResourceDictionary>
+            <!-- Default Theme Brushes (updated live by ThemeManager.ApplyTheme) -->
+            <SolidColorBrush x:Key="BgPitchBlackBrush" Color="#000000" />
+            <SolidColorBrush x:Key="SurfaceGlassBrush" Color="#EE060705" />
+            <SolidColorBrush x:Key="SurfaceCardBrush" Color="#0C0E09" />
+            <SolidColorBrush x:Key="SurfaceButtonBrush" Color="#0E100B" />
+            <SolidColorBrush x:Key="SurfaceHoverBrush" Color="#1D2215" />
+            <SolidColorBrush x:Key="SurfacePressBrush" Color="#2A311E" />
+            <SolidColorBrush x:Key="HairlineBorderBrush" Color="#262A1D" />
+            <SolidColorBrush x:Key="ActiveModeBgBrush" Color="#3D4127" />
+            <SolidColorBrush x:Key="AccentSolidBrush" Color="#636B2F" />
+            <SolidColorBrush x:Key="AccentHighlightBrush" Color="#D4DE95" />
+            <SolidColorBrush x:Key="AccentHighlightHoverBrush" Color="#E5EDB3" />
+            <SolidColorBrush x:Key="AccentInkBrush" Color="#000000" />
+            <SolidColorBrush x:Key="AccentTextHighlightBrush" Color="#D4DE95" />
+            <SolidColorBrush x:Key="PrimaryInkBrush" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="WarmInkBrush" Color="#F5F5F0" />
+            <SolidColorBrush x:Key="MutedInkBrush" Color="#BAC095" />
+            <SolidColorBrush x:Key="BannerInfoBgBrush" Color="#0E1109" />
+            <SolidColorBrush x:Key="BannerGateBgBrush" Color="#18170C" />
+            <SolidColorBrush x:Key="BannerErrorBgBrush" Color="#1D0B0D" />
+            <SolidColorBrush x:Key="SelectionInnerBrush" Color="#BBD4DE95" />
+            <SolidColorBrush x:Key="FreeformStrokeBrush" Color="#D4DE95" />
+            <SolidColorBrush x:Key="CopiedBgBrush" Color="#191E11" />
+            <SolidColorBrush x:Key="ScrollThumbBrush" Color="#2D3223" />
+
+            <!-- Sharp Pure-Rectangle Secondary Button (Zero Aero2 blue hover) -->
+            <Style x:Key="KnPillButtonStyle" TargetType="Button">
+                <Setter Property="Background" Value="{DynamicResource SurfaceButtonBrush}" />
+                <Setter Property="Foreground" Value="{DynamicResource WarmInkBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource HairlineBorderBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Padding" Value="11,6" />
+                <Setter Property="FontFamily" Value="Segoe UI" />
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="FontWeight" Value="Medium" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                <Setter Property="RenderTransformOrigin" Value="0.5,0.5" />
+                <Setter Property="RenderTransform">
+                    <Setter.Value>
+                        <ScaleTransform ScaleX="1" ScaleY="1" />
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="Bd"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="0"
+                                    ClipToBounds="True"
+                                    SnapsToDevicePixels="True">
+                                <Grid>
+                                    <Border x:Name="HoverFill"
+                                            Background="{DynamicResource SurfaceHoverBrush}"
+                                            CornerRadius="0"
+                                            Opacity="0"
+                                            IsHitTestVisible="False" />
+                                    <Border x:Name="PressFill"
+                                            Background="{DynamicResource SurfacePressBrush}"
+                                            CornerRadius="0"
+                                            Opacity="0"
+                                            IsHitTestVisible="False" />
+                                    <ContentPresenter x:Name="Cp"
+                                                      Margin="{TemplateBinding Padding}"
+                                                      HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                      VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                                </Grid>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AccentSolidBrush}" />
+                                    <Setter Property="Foreground" Value="{DynamicResource AccentTextHighlightBrush}" />
+                                    <Trigger.EnterActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetName="HoverFill"
+                                                                 Storyboard.TargetProperty="Opacity"
+                                                                 To="1" Duration="0:0:0.11" />
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </Trigger.EnterActions>
+                                    <Trigger.ExitActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetName="HoverFill"
+                                                                 Storyboard.TargetProperty="Opacity"
+                                                                 To="0" Duration="0:0:0.14" />
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </Trigger.ExitActions>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="PressFill" Property="Opacity" Value="1" />
+                                    <Setter Property="Foreground" Value="{DynamicResource PrimaryInkBrush}" />
+                                    <Trigger.EnterActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                                                                 To="0.96" Duration="0:0:0.06" />
+                                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                                                 To="0.96" Duration="0:0:0.06" />
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </Trigger.EnterActions>
+                                    <Trigger.ExitActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                                                                 To="1" Duration="0:0:0.10" />
+                                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                                                 To="1" Duration="0:0:0.10" />
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </Trigger.ExitActions>
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter TargetName="Bd" Property="Opacity" Value="0.35" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- Sharp Pure-Rectangle Primary CTA Button -->
+            <Style x:Key="KnPrimaryButtonStyle" TargetType="Button" BasedOn="{StaticResource KnPillButtonStyle}">
+                <Setter Property="Background" Value="{DynamicResource AccentHighlightBrush}" />
+                <Setter Property="Foreground" Value="{DynamicResource AccentInkBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource AccentHighlightBrush}" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="Bd"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="0"
+                                    Padding="{TemplateBinding Padding}"
+                                    SnapsToDevicePixels="True">
+                                <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Bd" Property="Background" Value="{DynamicResource AccentHighlightHoverBrush}" />
+                                    <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource PrimaryInkBrush}" />
+                                    <Setter Property="Foreground" Value="{DynamicResource AccentInkBrush}" />
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="Bd" Property="Opacity" Value="0.88" />
+                                    <Trigger.EnterActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                                                                 To="0.96" Duration="0:0:0.06" />
+                                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                                                 To="0.96" Duration="0:0:0.06" />
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </Trigger.EnterActions>
+                                    <Trigger.ExitActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                                                                 To="1" Duration="0:0:0.10" />
+                                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                                                 To="1" Duration="0:0:0.10" />
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </Trigger.ExitActions>
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter TargetName="Bd" Property="Opacity" Value="0.35" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- Idle & Active Ghost/Mode Toolbar Rectangle Styles -->
+            <Style x:Key="KnGhostButtonStyle" TargetType="Button" BasedOn="{StaticResource KnPillButtonStyle}">
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="BorderBrush" Value="Transparent" />
+                <Setter Property="Foreground" Value="{DynamicResource MutedInkBrush}" />
+                <Setter Property="Padding" Value="9,5" />
+            </Style>
+
+            <Style x:Key="KnActiveModeButtonStyle" TargetType="Button" BasedOn="{StaticResource KnPillButtonStyle}">
+                <Setter Property="Background" Value="{DynamicResource ActiveModeBgBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource AccentTextHighlightBrush}" />
+                <Setter Property="Foreground" Value="{DynamicResource AccentTextHighlightBrush}" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Padding" Value="10,5" />
+            </Style>
+
+            <!-- Minimalist Rectangular ScrollBar -->
+            <Style TargetType="ScrollBar">
+                <Setter Property="Width" Value="7" />
+                <Setter Property="MinWidth" Value="7" />
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ScrollBar">
+                            <Grid Background="Transparent" Margin="1">
+                                <Track x:Name="PART_Track" IsDirectionReversed="True">
+                                    <Track.Thumb>
+                                        <Thumb>
+                                            <Thumb.Template>
+                                                <ControlTemplate TargetType="Thumb">
+                                                    <Border Background="{DynamicResource ScrollThumbBrush}" CornerRadius="0" Margin="1" />
+                                                </ControlTemplate>
+                                            </Thumb.Template>
+                                        </Thumb>
+                                    </Track.Thumb>
+                                </Track>
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

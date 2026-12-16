@@ -1,0 +1,20 @@
+MyLens - Quick Start (Windows 11)
+====================================
+
+1. Install:
+   Double-click "Install MyLens.bat".
+   (If Windows SmartScreen asks, click "More info" -> "Run anyway".)
+
+2. First Launch & System Tray:
+   - MyLens launches into your bottom-right System Tray (click the "^" icon if hidden).
+   - Right-click the MyLens tray icon to:
+     * Check "Start with Windows" so it launches automatically on every reboot.
+     * Switch themes (Olive & Black, Blue & Black, White & Black).
+     * Toggle "Keep Browser Warm".
+     * Click "Exit MyLens" to close the app.
+
+3. Using MyLens:
+   - Press Ctrl + PrintScreen on any monitor to freeze your screen.
+   - Drag a rectangle, draw a freeform lasso, click a window, snip full screen,
+     or sample hex/rgb pixels with the Color Picker.
+   - Press Esc to close the overlay.

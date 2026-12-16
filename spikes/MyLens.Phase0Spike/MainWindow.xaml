@@ -1,0 +1,41 @@
+<Window x:Class="MyLens.Phase0Spike.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        Title="MyLens Phase 0 - Google Lens Spike"
+        Width="480"
+        Height="920"
+        Background="#1E1E1E"
+        Foreground="#F3F3F3">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="130" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <WrapPanel Grid.Row="0" Margin="8,8,8,4">
+            <Button x:Name="InspectDesktopBtn" Content="1. Inspect Desktop Drop/Input" Margin="0,0,6,4" Padding="8,5" Click="InspectDesktopBtn_Click" />
+            <Button x:Name="InspectMobileBtn" Content="2. Inspect Mobile Input" Margin="0,0,6,4" Padding="8,5" Click="InspectMobileBtn_Click" />
+            <Button x:Name="DirectPostMobileBtn" Content="3. Direct POST (Mobile UA)" Margin="0,0,6,4" Padding="8,5" Click="DirectPostMobileBtn_Click" />
+            <Button x:Name="PickPngBtn" Content="Pick PNG..." Margin="0,0,6,4" Padding="8,5" Click="PickPngBtn_Click" />
+        </WrapPanel>
+
+        <TextBox x:Name="LogBox"
+                 Grid.Row="1"
+                 Margin="8,4"
+                 IsReadOnly="True"
+                 VerticalScrollBarVisibility="Auto"
+                 HorizontalScrollBarVisibility="Auto"
+                 Background="#121212"
+                 Foreground="#D4D4D4"
+                 FontFamily="Consolas"
+                 FontSize="11"
+                 TextWrapping="NoWrap" />
+
+        <!-- Docked 420px WebView2 pane; zero overlapping WPF controls -->
+        <Border Grid.Row="2" HorizontalAlignment="Center" Width="420" BorderBrush="#333333" BorderThickness="1">
+            <wv2:WebView2 x:Name="LensWebView" />
+        </Border>
+    </Grid>
+</Window>

@@ -1,0 +1,55 @@
+name: Build & Publish Windows Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag name (e.g. v1.0.0)'
+        required: true
+        default: 'v1.0.0'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore & Test
+        run: |
+          dotnet restore MyLens.sln
+          dotnet build MyLens.sln -c Release --no-restore
+          dotnet test MyLens.sln -c Release --no-build --verbosity normal
+
+      - name: Package Standalone Windows x64 ZIP
+        shell: pwsh
+        run: ./installer/Build-ReleasePackage.ps1
+
+      - name: Publish GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tagName = if ("${{ github.event_name }}" -eq "workflow_dispatch") { "${{ github.event.inputs.tag }}" } else { "${{ github.ref_name }}" }
+          $zipPath = "dist/MyLens-win-x64.zip"
+
+          $exists = gh release view $tagName 2>$null
+          if ($LASTEXITCODE -eq 0) {
+              gh release upload $tagName $zipPath --clobber
+          } else {
+              gh release create $tagName $zipPath `
+                --title "MyLens $tagName" `
+                --generate-notes
+          }
