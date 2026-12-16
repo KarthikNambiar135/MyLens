@@ -1,100 +1,131 @@
 # MyLens
 
-**Windows 11 Circle-to-Search & Snipping Utility** — press **`Ctrl + PrintScreen`** to freeze your screen across all monitors, select any region, and instantly search with **Google Lens**, **extract/drag-select text** offline, **translate**, decode **QR/barcodes**, or sample colors directly in an edge-docked side panel.
+**Circle to Search & Screen Snipping for Windows 11.**
+Press **`Ctrl + PrintScreen`** to freeze every monitor, capture any region or window, search visually with **Google Lens**, drag-select **offline text**, **translate**, decode **QR/barcodes**, or sample colors in a fast pitch-black side panel.
+
+> **Quick Download (No coding tools required):**
+> [**Download `MyLens-win-x64.zip` (Latest Release)**](https://github.com/KarthikNambiar135/MyLens/releases/latest/download/MyLens-win-x64.zip)
+
+---
+
+## Index
+
+1. [Features](#features)
+2. [Installation](#installation)
+3. [System Tray Controls](#system-tray-controls)
+4. [Shortcuts and Modes](#shortcuts-and-modes)
+5. [Themes](#themes)
+6. [Privacy and Storage](#privacy-and-storage)
+7. [Uninstall](#uninstall)
+8. [For Developers](#for-developers)
 
 ---
 
 ## Features
 
-- **Global Hotkey (`Ctrl + PrintScreen`):** Freezes all monitors (`PerMonitorV2` DPI-aware for mixed-DPI multi-monitor setups) with opaque borderless overlays.
+- **Multi-Monitor Instant Freeze:** Press **`Ctrl + PrintScreen`** anywhere — supports mixed-DPI displays (`PerMonitorV2`) accurately with opaque borderless overlays.
 - **5 Capture Modes:**
-  - **Rectangle:** Click and drag any box.
-  - **Freeform:** Draw a glowing lasso (`Circle to Search` style) to search its tight bounding box.
-  - **Window:** Hover over any visible desktop window and click once to capture.
-  - **Full:** Single-click captures the entire monitor.
-  - **Color Picker:** Live `11×11` pixel loupe readout (`#RRGGBB` + `rgb(...)`). Left-click copies `#HEX`; Right-click or `Shift + Click` copies `rgb(...)` and keeps your screen frozen so you can sample more pixels.
-- **Instant Side-Panel Google Lens:** Uploads crops directly without leaving your frozen desktop.
-- **Offline Text Selection & Smart Chips:** Windows OCR lets you drag-select words directly over the frozen screenshot, copy text, or click detected QR codes, URLs, emails, and Wi-Fi tags.
-- **In-Panel Translate:** Translates selected text (or detected OCR text) right inside the side panel, with one-click fallback to Google Lens's `文A` visual translate.
-- **3 Sharp Monochrome Themes:** Switch live from the top bar or tray menu between **Olive & Black (`karthiknambiar.in`)**, **Blue & Black**, and **White & Black**.
-- **System Tray Control:** Always quiet in your tray with checkboxes for **Start with Windows**, **Keep Browser Warm**, theme switcher, and **Exit MyLens**.
+  - **Rectangle:** Click and drag a crop box.
+  - **Freeform:** Draw a glowing lasso (`Circle to Search` style) to search its bounding box.
+  - **Window:** Hover over any desktop window and click once to capture it.
+  - **Full:** Single-click captures the active monitor.
+  - **Color Picker:** `11×11` pixel zoom loupe with `#RRGGBB` and `rgb(...)` readouts (stays frozen after copying so you can keep sampling).
+- **Side-Panel Google Lens:** Opens mobile Google Lens search results right next to your selection without leaving the frozen screen.
+- **Offline Text Selection & Translate:** Uses built-in Windows OCR to let you drag-select words directly over the frozen screenshot, copy text, or translate in-panel (with one-click fallback to Lens `文A`).
+- **Smart QR, URL, & Barcode Chips:** Automatically detects QR codes, URLs, emails, and Wi-Fi payloads with quick **Open** / **Copy** chips.
 
 ---
 
-## How to Install on Windows 11 (No Coding Tools Needed)
+## Installation
 
-You do **not** need `.NET`, Visual Studio, or Git installed to use MyLens on your PC (Windows 11 includes Edge WebView2 by default).
+You do **not** need `.NET`, Visual Studio, or Git installed. Windows 11 already includes Microsoft Edge WebView2.
 
-### Option A — Easiest Install (Recommended for Non-Developers)
-
-1. **Download** the standalone Windows package:
-   - Open the [**Latest Release**](https://github.com/KarthikNambiar135/MyLens/releases/latest) page and download **`MyLens-win-x64.zip`**
-   - *(Direct link: `https://github.com/KarthikNambiar135/MyLens/releases/latest/download/MyLens-win-x64.zip`)*
-2. **Extract the ZIP:**
-   - Right-click **`MyLens-win-x64.zip`** → click **Extract All...** → click **Extract**.
-3. **Run the Installer:**
-   - Open the extracted folder and double-click **`Install MyLens.bat`**.
-   - *(If Windows Defender SmartScreen shows **"Windows protected your PC"**, click **More info** → **Run anyway** — the app is locally built and not EV code-signed.)*
-4. **First Run & System Tray Setup (One-Time):**
-   - When installation finishes, MyLens launches automatically into your **System Tray** (near the clock at the bottom-right; click the **`^`** arrow if hidden).
-   - *(You can also launch it anytime later from the **Start Menu** or **Desktop** shortcut named `MyLens`.)*
-   - **Right-click** the **MyLens** square icon in the system tray:
-     - Check **`Start with Windows`** if you want MyLens to launch automatically every time you turn on or sign into your PC. *(You only need to open and check this once.)*
-     - Click **`Theme`** to pick **Olive & Black**, **Blue & Black**, or **White & Black**.
-     - Click **`Exit MyLens`** anytime to completely close it.
-
-### Option B — Quick Uninstall
-
-- Open Start Menu → click **`Uninstall MyLens`** (or double-click **`Uninstall MyLens.bat`** in your extracted folder or `%LocalAppData%\MyLens\app\`).
-- This closes MyLens, removes its Windows Startup entry, and deletes all Start Menu/Desktop shortcuts and app files.
+1. **Download** [`MyLens-win-x64.zip`](https://github.com/KarthikNambiar135/MyLens/releases/latest/download/MyLens-win-x64.zip) from the [**Latest Release**](https://github.com/KarthikNambiar135/MyLens/releases/latest).
+2. **Extract** the ZIP file: right-click **`MyLens-win-x64.zip`** → **Extract All...** → **Extract**.
+3. **Install:** open the extracted folder and double-click **`Install MyLens.bat`**.
+   *(If Windows Defender SmartScreen asks **"Windows protected your PC"**, click **More info** → **Run anyway**.)*
+4. **First Run:** MyLens installs to `%LocalAppData%\MyLens\app\`, creates **Start Menu** and **Desktop** shortcuts, and launches directly into your system tray.
 
 ---
 
-## Using MyLens
+## System Tray Controls
+
+MyLens stays quietly in your bottom-right **System Tray** *(click the **`^`** chevron near the Windows clock if hidden)*.
+
+**Right-click** the square MyLens tray icon for all controls:
+
+| Option | What it does |
+| --- | --- |
+| **New Snip & Lens (Ctrl+PrtSc)** | Freezes all monitors and opens the top toolbar *(same as double-clicking the icon)*. |
+| **Start with Windows** | Checkbox — when checked, MyLens starts automatically in your tray every time you sign into Windows. *(Run the app once after installing to check this box.)* |
+| **Keep Browser Warm** | Checkbox — keeps WebView2 warm in RAM (`~232 MB` idle) after closing the panel for faster repeat searches; leave unchecked to free RAM when idle. |
+| **Theme** | Switch between **Olive & Black (`karthiknambiar.in`)**, **Blue & Black**, and **White & Black**. |
+| **Exit MyLens** | Completely closes MyLens from the background. |
+
+---
+
+## Shortcuts and Modes
 
 | Action | Shortcut / Control |
 | --- | --- |
-| Freeze screen & open toolbar | **`Ctrl + PrintScreen`** *(or double-click the tray icon)* |
-| Copy selection / selected OCR text | **`Ctrl + C`** or **Copy** |
-| Copy RGB in Color Picker | **`Shift + Click`** or **Right-Click** |
-| Close overlay / side panel | **`Esc`** or **`✕`** |
-| Open Lens result in full browser | **`↗`** in panel header |
+| Freeze screen & open snip bar | **`Ctrl + PrintScreen`** |
+| Switch capture mode | Click **Rectangle** / **Freeform** / **Window** / **Full** / **Color** |
+| Copy selection or selected text | **`Ctrl + C`** or click **Copy** |
+| Copy RGB in Color Picker | **`Shift + Click`** or **Right-Click** *(Left-click copies `#HEX`)* |
+| Open active Lens page in browser | **`↗`** in the side panel header |
+| Dismiss overlay | **`Esc`** or **`✕`** |
 
 ---
 
-## Privacy & Local Storage
+## Themes
 
-All user files stay locally in **`%LocalAppData%\MyLens\`**:
-- `WebView2Profile\`: Stores your WebView2 cookies/session on disk so you stay signed into Google across restarts.
-- `settings.json`: Saves your selected theme and `Keep Browser Warm` state.
-- `logs\`: Diagnostic logs (`mylens.log`) for troubleshooting.
-- Windows auto-start only writes a per-user entry in `HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run` (`MyLens`) when you check **Start with Windows**.
+All controls use sharp monochrome geometry and can be switched live either from the tray menu or by clicking the theme button beside **`✕`** in the top bar:
+
+- **Olive & Black (`karthiknambiar.in`)** — Pitch black (`#000000`), off-white (`#F5F5F0`), moss olive (`#3D4127` / `#636B2F`), lime highlight (`#D4DE95`).
+- **Blue & Black** — Pitch black (`#000000`), white (`#FFFFFF`), electric blue (`#2563EB` / `#60A5FA`).
+- **White & Black** — Pure pitch black (`#000000`) and crisp white (`#FFFFFF`).
 
 ---
 
-## For Developers (Build & Test From Source)
+## Privacy and Storage
 
-### Requirements
-- Windows 10/11 (x64)
+Everything runs locally on your PC under **`%LocalAppData%\MyLens\`**:
+- `app\` — Installed executable and uninstaller.
+- `WebView2Profile\` — Persistent Edge WebView2 profile so your Google sign-in stays active across restarts.
+- `settings.json` — Saved theme and `Keep Browser Warm` state.
+- `logs\` — Local diagnostics (`mylens.log`).
+- Checking **Start with Windows** only adds a per-user entry in `HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run` (`MyLens`).
+
+---
+
+## Uninstall
+
+1. Open the Windows **Start Menu** and run **`Uninstall MyLens`** *(or double-click `Uninstall MyLens.bat` inside `%LocalAppData%\MyLens\app\`)*.
+2. It stops MyLens cleanly, removes the Windows Startup registry entry, and deletes all shortcuts and app binaries.
+
+---
+
+## For Developers
+
+### Prerequisites
+- Windows 10/11 (`win-x64`)
 - [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
 
-### Commands
+### Build, Test, & Package
 
 ```powershell
 # Clone repository
 git clone https://github.com/KarthikNambiar135/MyLens.git
 cd MyLens
 
-# Build Debug & Release
+# Restore, build, and run tests
 dotnet build MyLens.sln -c Release
+dotnet test MyLens.sln -c Release --no-build
 
-# Run unit tests
-dotnet test MyLens.sln -c Release
-
-# Install built binaries cleanly into %LocalAppData%\MyLens\app and launch tray
+# Install locally to %LocalAppData%\MyLens\app and launch tray
 .\installer\Install-MyLens.ps1
 
-# Package a standalone self-contained MyLens-win-x64.zip into .\dist\
+# Build standalone self-contained ZIP (.\dist\MyLens-win-x64.zip)
 .\installer\Build-ReleasePackage.ps1
 ```
 
@@ -102,10 +133,10 @@ dotnet test MyLens.sln -c Release
 
 ```text
 MyLens/
-├─ src/MyLens/                 # WPF + WebView2 application source
-├─ tests/MyLens.Tests/         # xUnit automated test suite
-├─ installer/                  # One-click user installer, uninstaller & packager
+├─ .github/workflows/          # CI tests & standalone Windows Release workflow
+├─ installer/                  # One-click Install/Uninstall scripts & ZIP packager
 ├─ spikes/MyLens.Phase0Spike/  # Initial WebView2 Google Lens transport spike
-├─ .github/workflows/          # CI build/tests and standalone Release packager
+├─ src/MyLens/                 # Main WPF + WebView2 application
+├─ tests/MyLens.Tests/         # xUnit automated test suite (36 tests)
 └─ MyLens.sln
 ```
