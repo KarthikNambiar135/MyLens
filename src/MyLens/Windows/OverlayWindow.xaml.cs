@@ -342,7 +342,8 @@ public partial class OverlayWindow : Window
 
         if (!_isAutomatedInputLocked)
         {
-            UiMotionHelper.AnimateReveal(TopToolbar, fromY: -6.0, fromOpacity: 0.4, durationMs: 130);
+            UiMotionHelper.AnimateReveal(TopToolbar, fromY: -10.0, fromOpacity: 0.0, durationMs: 320, fromScale: 0.96);
+            Dispatcher.InvokeAsync(UpdateModeGlideIndicator, System.Windows.Threading.DispatcherPriority.Loaded);
         }
 
 #if DEBUG
@@ -875,23 +876,56 @@ public partial class OverlayWindow : Window
     {
         var activeStyle = Application.Current?.TryFindResource("KnActiveModeButtonStyle") as Style;
         var idleStyle = Application.Current?.TryFindResource("KnGhostButtonStyle") as Style;
+        var activeFg = Application.Current?.TryFindResource("AccentTextHighlightBrush") as Brush;
+        var mutedFg = Application.Current?.TryFindResource("MutedInkBrush") as Brush;
 
-        void StyleBtn(Button btn, SnipCaptureMode mode)
+        void StylePrimaryBtn(Button btn, SnipCaptureMode mode)
         {
             bool active = _captureMode == mode;
-            if (active && activeStyle is not null) btn.Style = activeStyle;
-            else if (!active && idleStyle is not null) btn.Style = idleStyle;
+            if (activeFg is not null && mutedFg is not null)
+                btn.Foreground = active ? activeFg : mutedFg;
+            btn.FontWeight = active ? FontWeights.SemiBold : FontWeights.Medium;
         }
 
-        StyleBtn(ModeRectBtn, SnipCaptureMode.Rectangle);
-        StyleBtn(ModeFreeformBtn, SnipCaptureMode.Freeform);
-        StyleBtn(ModeWindowBtn, SnipCaptureMode.Window);
-        StyleBtn(ModeFullBtn, SnipCaptureMode.FullScreen);
-        StyleBtn(ModeColorBtn, SnipCaptureMode.ColorPicker);
+        StylePrimaryBtn(ModeRectBtn, SnipCaptureMode.Rectangle);
+        StylePrimaryBtn(ModeFreeformBtn, SnipCaptureMode.Freeform);
+        StylePrimaryBtn(ModeWindowBtn, SnipCaptureMode.Window);
+        StylePrimaryBtn(ModeFullBtn, SnipCaptureMode.FullScreen);
+
+        bool colorActive = _captureMode == SnipCaptureMode.ColorPicker;
+        if (colorActive && activeStyle is not null) ModeColorBtn.Style = activeStyle;
+        else if (!colorActive && idleStyle is not null) ModeColorBtn.Style = idleStyle;
+
+        UpdateModeGlideIndicator();
+    }
+
+    private void UpdateModeGlideIndicator()
+    {
+        Button? target = _captureMode switch
+        {
+            SnipCaptureMode.Rectangle => ModeRectBtn,
+            SnipCaptureMode.Freeform => ModeFreeformBtn,
+            SnipCaptureMode.Window => ModeWindowBtn,
+            SnipCaptureMode.FullScreen => ModeFullBtn,
+            _ => null
+        };
+
+        if (target is null)
+        {
+            UiMotionHelper.FadeOutIndicator(ModeGlideIndicator);
+            return;
+        }
+
+        if (target.ActualWidth <= 0 || ModeSwitcherHost.ActualWidth <= 0)
+            return;
+
+        Point origin = target.TranslatePoint(new Point(0, 0), ModeSwitcherHost);
+        UiMotionHelper.GlideIndicator(ModeGlideIndicator, origin.X, target.ActualWidth);
     }
 
     private void DockSidePanel(PanelDockSide side, MonitorSnapshot snapshot)
     {
+        bool wasCollapsed = SidePanel.Visibility != Visibility.Visible;
         double panelW = Math.Min(SidePanelWidthDip, Math.Max(320, snapshot.DipWidth * 0.45));
         if (side == PanelDockSide.Left)
         {
@@ -909,6 +943,10 @@ public partial class OverlayWindow : Window
         }
 
         SidePanel.Visibility = Visibility.Visible;
+        if (wasCollapsed && !_isAutomatedInputLocked)
+        {
+            UiMotionHelper.AnimateDrawerOpen(SidePanel, side == PanelDockSide.Left ? -34.0 : 34.0);
+        }
     }
 
     private void UndockSidePanel()
@@ -967,7 +1005,7 @@ public partial class OverlayWindow : Window
 
         if (wasHidden && !_isAutomatedInputLocked)
         {
-            UiMotionHelper.AnimateReveal(SelectionOverlayStack, fromY: 6.0, fromOpacity: 0.2, durationMs: 140);
+            UiMotionHelper.AnimatePopIn(SelectionOverlayStack, fromY: 8.0);
         }
     }
 

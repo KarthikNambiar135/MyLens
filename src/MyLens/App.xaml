@@ -29,6 +29,30 @@
             <SolidColorBrush x:Key="CopiedBgBrush" Color="#191E11" />
             <SolidColorBrush x:Key="ScrollThumbBrush" Color="#2D3223" />
 
+            <!-- Theme-Matched Rectangular ToolTip (matches MyRec / sleek monochrome UI) -->
+            <Style TargetType="ToolTip">
+                <Setter Property="Background" Value="{DynamicResource SurfaceCardBrush}" />
+                <Setter Property="Foreground" Value="{DynamicResource PrimaryInkBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource HairlineBorderBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Padding" Value="8,4" />
+                <Setter Property="FontFamily" Value="Segoe UI" />
+                <Setter Property="FontSize" Value="11" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ToolTip">
+                            <Border Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    Padding="{TemplateBinding Padding}"
+                                    CornerRadius="0">
+                                <ContentPresenter />
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
             <!-- Sharp Pure-Rectangle Secondary Button (Zero Aero2 blue hover) -->
             <Style x:Key="KnPillButtonStyle" TargetType="Button">
                 <Setter Property="Background" Value="{DynamicResource SurfaceButtonBrush}" />
